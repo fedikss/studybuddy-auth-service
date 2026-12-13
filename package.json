@@ -1,0 +1,13 @@
+{
+  "name": "studybuddy-auth-service",
+  "version": "2.0.0",
+  "description": "аутентификация: регистрация, вход, токены, блокировка доступа",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/test.mjs"
+  }
+}

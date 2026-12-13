@@ -1,0 +1,200 @@
+[
+  {
+    "id": "u1",
+    "name": "Алина Смирнова",
+    "email": "alina@edu.hse.ru",
+    "rating": 4.8,
+    "teach": [
+      {
+        "subject": "Python",
+        "level": "advanced"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Математический анализ",
+        "level": "beginner"
+      }
+    ],
+    "slots": [
+      "Mon-18",
+      "Wed-19",
+      "Sat-12"
+    ],
+    "formats": [
+      "video",
+      "chat"
+    ],
+    "goal": "exam",
+    "about": "Backend-разработчица, люблю объяснять на примерах."
+  },
+  {
+    "id": "u2",
+    "name": "Максим Орлов",
+    "email": "m.orlov@msu.ru",
+    "rating": 4.9,
+    "teach": [
+      {
+        "subject": "Математический анализ",
+        "level": "advanced"
+      },
+      {
+        "subject": "Алгоритмы",
+        "level": "advanced"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Python",
+        "level": "beginner"
+      }
+    ],
+    "slots": [
+      "Mon-18",
+      "Wed-19",
+      "Fri-20"
+    ],
+    "formats": [
+      "video"
+    ],
+    "goal": "skill",
+    "about": "Аспирант, преподаю анализ и алгоритмы."
+  },
+  {
+    "id": "u3",
+    "name": "Елена Лебедева",
+    "email": "e.leb@mipt.ru",
+    "rating": 4.7,
+    "teach": [
+      {
+        "subject": "Математический анализ",
+        "level": "intermediate"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Английский",
+        "level": "intermediate"
+      }
+    ],
+    "slots": [
+      "Wed-19",
+      "Sat-12"
+    ],
+    "formats": [
+      "chat",
+      "video"
+    ],
+    "goal": "exam",
+    "about": "Студентка 3 курса, готовлюсь к экзамену по английскому."
+  },
+  {
+    "id": "u4",
+    "name": "Артём Волков",
+    "email": "a.volkov@gmail.com",
+    "rating": 3.2,
+    "teach": [
+      {
+        "subject": "Математический анализ",
+        "level": "beginner"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Python",
+        "level": "intermediate"
+      }
+    ],
+    "slots": [
+      "Tue-10"
+    ],
+    "formats": [
+      "chat"
+    ],
+    "goal": "hobby",
+    "about": "Изучаю Python для проектов.",
+    "status": "pending"
+  },
+  {
+    "id": "u5",
+    "name": "Игорь Петров",
+    "email": "igor.p@corp.ru",
+    "rating": 4.6,
+    "teach": [
+      {
+        "subject": "SQL",
+        "level": "advanced"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Машинное обучение",
+        "level": "beginner"
+      }
+    ],
+    "slots": [
+      "Thu-20",
+      "Mon-18"
+    ],
+    "formats": [
+      "video",
+      "chat"
+    ],
+    "goal": "project",
+    "about": "Аналитик данных, хочу в ML."
+  },
+  {
+    "id": "u6",
+    "name": "Татьяна Назарова",
+    "email": "t.naz@spbu.ru",
+    "rating": 4.5,
+    "teach": [
+      {
+        "subject": "Английский",
+        "level": "advanced"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Статистика",
+        "level": "beginner"
+      }
+    ],
+    "slots": [
+      "Wed-19",
+      "Sun-15"
+    ],
+    "formats": [
+      "chat"
+    ],
+    "goal": "interview",
+    "about": "Преподаватель английского, учу статистику."
+  },
+  {
+    "id": "u7",
+    "name": "Иван Сидоров",
+    "email": "ivan.s@mail.ru",
+    "rating": 2.4,
+    "goal": "hobby",
+    "about": "",
+    "status": "blocked",
+    "teach": [
+      {
+        "subject": "Физика",
+        "level": "intermediate"
+      }
+    ],
+    "learn": [
+      {
+        "subject": "Химия",
+        "level": "beginner"
+      }
+    ],
+    "slots": [
+      "Fri-10"
+    ],
+    "formats": [
+      "chat"
+    ]
+  }
+]
