@@ -19,7 +19,7 @@ docker build -t studybuddy-auth-service .   # образ
 | `PORT` | порт (по умолчанию 4001) |
 | `AUTH_SECRET` | секрет подписи токенов (в production обязателен) |
 | `INTERNAL_KEY` | ключ «сервис — сервис» (в production обязателен) |
-| `DATA_FILE` | JSON-файл с данными (без него — в памяти) |
+| `DATA_FILE` | путь к базе SQLite, например `data/auth.sqlite` (без него данные только в памяти и пропадают при перезапуске) |
 
 ## Ветки (Git Flow)
 
