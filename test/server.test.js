@@ -64,3 +64,56 @@ test('health и неизвестный маршрут', async (t) => {
   assert.equal(h.body.service, 'auth-service');
   assert.equal((await call('GET', '/nope')).status, 404);
 });
+
+const login = (call, email = 'alina@edu.hse.ru', password = 'studybuddy1') => call('POST', '/auth/login', { email, password });
+
+test('refresh: ротация токена, старый отзывается, повторное использование убивает сессии', async (t) => {
+  const call = await start(t);
+  const first = (await login(call)).body;
+  assert.ok(first.refreshToken && first.token.split('.').length === 3);
+
+  const second = await call('POST', '/auth/refresh', { refreshToken: first.refreshToken });
+  assert.equal(second.status, 200);
+  assert.notEqual(second.body.refreshToken, first.refreshToken);
+
+  // старый refresh уже использован — это признак кражи: отзываются все сессии
+  assert.equal((await call('POST', '/auth/refresh', { refreshToken: first.refreshToken })).status, 401);
+  assert.equal((await call('POST', '/auth/refresh', { refreshToken: second.body.refreshToken })).status, 401);
+  assert.equal((await call('POST', '/auth/refresh', { refreshToken: 'мусор' })).status, 401);
+});
+
+test('logout отзывает refresh-токен', async (t) => {
+  const call = await start(t);
+  const { refreshToken } = (await login(call)).body;
+  assert.equal((await call('POST', '/auth/logout', { refreshToken })).status, 200);
+  assert.equal((await call('POST', '/auth/refresh', { refreshToken })).status, 401);
+});
+
+test('блокировка аккаунта после 5 неверных паролей', async (t) => {
+  const call = await start(t);
+  for (let i = 0; i < 5; i++) assert.equal((await login(call, 'alina@edu.hse.ru', 'wrong-pass')).status, 401);
+  assert.equal((await login(call)).status, 429, 'даже верный пароль не принимается во время блокировки');
+  assert.equal((await login(call, 'ivan.s@mail.ru', 'whatever')).status, 401, 'другие аккаунты не затронуты');
+});
+
+test('смена пароля: нужен текущий пароль, старые сессии завершаются', async (t) => {
+  const call = await start(t);
+  const { refreshToken } = (await login(call)).body;
+  const url = '/internal/accounts/u1/password';
+  assert.equal((await call('POST', url, { current: 'studybuddy1', next: 'new-password-1' })).status, 403, 'без внутреннего ключа нельзя');
+  assert.equal((await call('POST', url, { current: 'bad', next: 'new-password-1' }, KEY)).status, 403);
+  assert.equal((await call('POST', url, { current: 'studybuddy1', next: 'short' }, KEY)).status, 400);
+  assert.equal((await call('POST', url, { current: 'studybuddy1', next: 'new-password-1' }, KEY)).status, 200);
+  assert.equal((await call('POST', '/auth/refresh', { refreshToken })).status, 401);
+  assert.equal((await login(call, 'alina@edu.hse.ru', 'studybuddy1')).status, 401);
+  assert.equal((await login(call, 'alina@edu.hse.ru', 'new-password-1')).status, 200);
+});
+
+test('ответы содержат защитные заголовки', async (t) => {
+  const server = createServer({ accounts: createAccounts() });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const res = await fetch(`http://127.0.0.1:${server.address().port}/health`);
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+});
