@@ -1,6 +1,6 @@
 'use strict';
 
-const { createJsonState, nextId } = require('../shared/store');
+const { createState, nextId } = require('../shared/store');
 const { PROFILES, DEMO_PASSWORD, ADMIN } = require('../shared/seed');
 const { hashPassword } = require('./token');
 
@@ -9,7 +9,7 @@ const { hashPassword } = require('./token');
  * Профили (предметы, слоты, рейтинг) живут в core-service.
  */
 function createAccounts({ file = null, now = () => new Date() } = {}) {
-  const { state, save } = createJsonState(file, () => {
+  const { state, save, close } = createState(file, () => {
     const hash = hashPassword(DEMO_PASSWORD);
     const accounts = PROFILES.map((p) => ({ id: p.id, email: p.email, name: p.name, passHash: hash, role: 'user', status: p.status === 'blocked' ? 'blocked' : 'active', createdAt: now().toISOString() }));
     accounts.push({ id: ADMIN.id, email: ADMIN.email, name: ADMIN.name, passHash: hashPassword(ADMIN.password), role: 'admin', status: 'active', createdAt: now().toISOString() });
@@ -17,6 +17,7 @@ function createAccounts({ file = null, now = () => new Date() } = {}) {
   });
   const norm = (s) => String(s).trim().toLowerCase();
   return {
+    close,
     byId: (id) => state.accounts.find((a) => a.id === id) || null,
     byEmail: (email) => state.accounts.find((a) => norm(a.email) === norm(email)) || null,
     create({ name, email, passHash }) {
